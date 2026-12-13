@@ -1,5 +1,5 @@
 -- ============================================================
--- SIKURSUS Desktop - db_sikursus (LENGKAP, termasuk UAS I User Profile)
+-- SIKURSUS Desktop - db_sikursus (LENGKAP, termasuk UAS I User Profile + UAS III Kehadiran)
 -- Cara pakai: phpMyAdmin > tab Import > pilih file ini > Go.
 -- File ini membuat database, menghapus tabel lama (jika ada), lalu
 -- membuat ulang semua tabel + data contoh + relasi.
@@ -10,6 +10,7 @@ CREATE DATABASE IF NOT EXISTS `db_sikursus` DEFAULT CHARACTER SET utf8mb4 COLLAT
 USE `db_sikursus`;
 
 SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS `kehadiran`;
 DROP TABLE IF EXISTS `pembayaran`;
 DROP TABLE IF EXISTS `pendaftaran`;
 DROP TABLE IF EXISTS `kelas`;
@@ -56,6 +57,35 @@ INSERT INTO `instruktur` (`id_instruktur`, `nama`, `keahlian`, `no_hp`, `email`)
 (1, 'Hendra Wijaya, M.Kom', 'Pemrograman Java & OOP', '082170441101', 'hendra.wijaya@sikursus.id'),
 (2, 'Nadia Safitri, S.T', 'Basis Data & UI/UX Design', '082170441102', 'nadia.safitri@sikursus.id'),
 (3, 'Fajar Ramadhan, M.T', 'Web & Mobile Development', '082170441103', 'fajar.ramadhan@sikursus.id');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `kehadiran` (UAS III)
+--
+
+CREATE TABLE `kehadiran` (
+  `id_kehadiran` int(11) NOT NULL,
+  `id_pendaftaran` int(11) NOT NULL,
+  `pertemuan` int(11) NOT NULL,
+  `tanggal` date NOT NULL,
+  `status` enum('HADIR','IZIN','SAKIT','ALPA') NOT NULL DEFAULT 'HADIR',
+  `keterangan` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+--
+-- Dumping data for table `kehadiran`
+--
+
+INSERT INTO `kehadiran` (`id_kehadiran`, `id_pendaftaran`, `pertemuan`, `tanggal`, `status`, `keterangan`) VALUES
+(1, 1, 1, '2026-11-02', 'HADIR', ''),
+(2, 1, 2, '2026-11-09', 'HADIR', ''),
+(3, 2, 1, '2026-11-06', 'HADIR', ''),
+(4, 2, 2, '2026-11-13', 'SAKIT', 'Surat dokter menyusul'),
+(5, 3, 1, '2026-11-02', 'IZIN', 'Keperluan keluarga'),
+(6, 3, 2, '2026-11-09', 'HADIR', ''),
+(7, 4, 1, '2026-11-12', 'ALPA', 'Tanpa keterangan'),
+(8, 5, 1, '2026-11-06', 'HADIR', '');
 
 -- --------------------------------------------------------
 
@@ -223,6 +253,13 @@ ALTER TABLE `instruktur`
   ADD PRIMARY KEY (`id_instruktur`);
 
 --
+-- Indexes for table `kehadiran`
+--
+ALTER TABLE `kehadiran`
+  ADD PRIMARY KEY (`id_kehadiran`),
+  ADD UNIQUE KEY `uq_kehadiran_pendaftaran_pertemuan` (`id_pendaftaran`,`pertemuan`);
+
+--
 -- Indexes for table `kelas`
 --
 ALTER TABLE `kelas`
@@ -277,6 +314,12 @@ ALTER TABLE `instruktur`
   MODIFY `id_instruktur` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
+-- AUTO_INCREMENT for table `kehadiran`
+--
+ALTER TABLE `kehadiran`
+  MODIFY `id_kehadiran` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
 -- AUTO_INCREMENT for table `kelas`
 --
 ALTER TABLE `kelas`
@@ -315,6 +358,12 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `kehadiran`
+--
+ALTER TABLE `kehadiran`
+  ADD CONSTRAINT `fk_kehadiran_pendaftaran` FOREIGN KEY (`id_pendaftaran`) REFERENCES `pendaftaran` (`id_pendaftaran`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `kelas`

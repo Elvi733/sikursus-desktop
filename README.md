@@ -15,3 +15,13 @@
 - Foto disalin ke folder `foto_profil/` di direktori kerja aplikasi; yang disimpan di database hanya path-nya.
 - Kode: `view/ProfilFrame`, `dao/UserDAO` (`findById`, `updateProfil`, `changePassword`), `model/User`.
 - Akun demo: `admin` / `Admin@123`, `operator` / `Operator@123`.
+
+## UAS III - Modul Kehadiran
+- Menu **Transaksi > Kehadiran** di Dashboard (Admin maupun Operator). Mencatat kehadiran peserta pada setiap pertemuan kelas.
+- Form: **Peserta/Pendaftaran**, **Pertemuan** (1-16), **Tanggal** (yyyy-MM-dd), **Status** (HADIR / IZIN / SAKIT / ALPA), **Keterangan**; tombol **Simpan, Ubah, Hapus, Reset**, plus kolom **Cari** dan tabel data (klik baris untuk mengubah/menghapus).
+- Validasi: peserta wajib dipilih, tanggal harus valid, pertemuan 1-16, dan satu pendaftaran hanya boleh punya satu catatan per pertemuan (duplikat ditolak dengan pesan jelas; juga dijaga UNIQUE KEY di database).
+- Database: tabel baru `kehadiran` (`id_kehadiran`, `id_pendaftaran`, `pertemuan`, `tanggal`, `status`, `keterangan`) dengan foreign key ke `pendaftaran`.
+  - Database baru: import `Database/db_sikursus.sql` (sudah termasuk tabel + data contoh).
+  - Database lama yang sudah berisi data: jalankan `Database/uas3_kehadiran.sql`.
+- Kode: `model/Kehadiran`, `dao/KehadiranDAO` (semua SQL), `view/KehadiranFrame`, menu di `view/DashboardFrame`. Desain mengikuti `ViewUtil` (header ungu, tombol & tabel sama seperti halaman lain).
+- Tambahan tampilan: kartu ringkasan (Total, Hadir, Izin, Sakit, Alpa) di atas form yang ikut berubah mengikuti filter, status berwarna pada tabel, serta filter **Kelas** dan **Pertemuan** di samping kolom Cari. Palet warna tetap palet SIKURSUS.

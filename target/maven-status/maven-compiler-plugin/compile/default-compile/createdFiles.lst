@@ -1,4 +1,5 @@
 app\UjiValidasi$5.class
+dao\KehadiranDAO.class
 view\KursusFrame.class
 latihan\LatihanBiayaKursus.class
 dao\PesertaDAO.class
@@ -6,6 +7,7 @@ view\PendaftaranFrame.class
 app\Main.class
 dao\PembayaranDAO.class
 view\DashboardFrame.class
+view\KehadiranFrame$1.class
 view\MasterPeserta.class
 app\UjiValidasi$8.class
 util\UserSeeder.class
@@ -30,6 +32,7 @@ model\Kursus.class
 app\UjiValidasi$9.class
 report\ReportService.class
 model\Pembayaran.class
+view\KehadiranFrame.class
 view\LoginFrame.class
 util\Validation.class
 report\ReportCompiler.class
@@ -44,8 +47,10 @@ app\UjiValidasi$3.class
 view\FormPeserta.class
 view\FormPendaftaranAwal.class
 view\InstrukturFrame.class
+model\Kehadiran.class
 view\ProfilFrame.class
 dao\KelasDAO.class
+view\KehadiranFrame$StatusRenderer.class
 app\UjiValidasi$4.class
 latihan\LatihanBidangDatar.class
 dao\KursusDAO.class

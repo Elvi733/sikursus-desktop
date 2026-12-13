@@ -66,7 +66,7 @@ public class DashboardFrame extends JFrame {
                 "FINAL PROJECT PBO - Pertemuan 9-14\n\n"
                 + "Gunakan menu di bagian atas untuk mengelola master, transaksi, dan laporan.\n\n"
                 + "Alur utama:\n"
-                + "Master Data -> Kelas -> Pendaftaran -> Pembayaran -> Laporan\n\n"
+                + "Master Data -> Kelas -> Pendaftaran -> Pembayaran -> Kehadiran -> Laporan\n\n"
                 + "Database : db_sikursus\n"
                 + "Arsitektur: View -> DAO -> JDBC -> MySQL\n\n"
                 + "Tips: selesaikan master terlebih dahulu sebelum menguji transaksi."
@@ -100,6 +100,8 @@ public class DashboardFrame extends JFrame {
         JMenuItem pay = new JMenuItem("Pembayaran");
         trx.add(reg);
         trx.add(pay);
+        JMenuItem att = new JMenuItem("Kehadiran");
+        trx.add(att);
 
         JMenu rep = new JMenu("Laporan");
         JMenuItem rp = new JMenuItem("Peserta - Semua");
@@ -136,6 +138,7 @@ public class DashboardFrame extends JFrame {
         miKelas.addActionListener(e -> WindowManager.open(KelasFrame.class, KelasFrame::new));
         reg.addActionListener(e -> WindowManager.open(PendaftaranFrame.class, PendaftaranFrame::new));
         pay.addActionListener(e -> WindowManager.open(PembayaranFrame.class, PembayaranFrame::new));
+        att.addActionListener(e -> WindowManager.open(KehadiranFrame.class, KehadiranFrame::new));
         rp.addActionListener(e -> ReportService.showPeserta(this));
         rr.addActionListener(e -> ReportService.showPendaftaranSemua(this));
         rt.addActionListener(e -> ReportService.showPembayaranSemua(this));
